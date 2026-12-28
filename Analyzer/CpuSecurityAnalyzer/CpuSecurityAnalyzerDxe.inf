@@ -1,0 +1,36 @@
+## @file
+#  CPU Security Analyzer DXE Driver.
+#
+#  Copyright (c) 2026, Infinity. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = CpuSecurityAnalyzerDxe
+  FILE_GUID                      = 4B7D81A2-1E4C-4F90-9A11-2D8F6E3B1002
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = CpuSecurityAnalyzerDxeEntry
+
+[Sources]
+  CpuSecurityAnalyzerCommon.h
+  CpuSecurityAnalyzerCommon.c
+  CpuSecurityAnalyzerDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiMpServiceProtocolGuid    ## SOMETIMES_CONSUMES
+
+[Depex]
+  TRUE

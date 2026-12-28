@@ -1,0 +1,37 @@
+## @file
+#  ACPI Analyzer DXE Driver.
+#
+#  Copyright (c) 2026, Infinity. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AcpiAnalyzerDxe
+  FILE_GUID                      = 2D1A94C8-5B7E-4A12-8C34-9E6F1D2B3001
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AcpiAnalyzerDxeEntry
+
+[Sources]
+  AcpiAnalyzerDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Guids]
+  gEfiAcpi10TableGuid            ## SOMETIMES_CONSUMES
+  gEfiAcpi20TableGuid            ## SOMETIMES_CONSUMES
+  gEfiEventReadyToBootGuid       ## CONSUMES
+
+[Depex]
+  TRUE

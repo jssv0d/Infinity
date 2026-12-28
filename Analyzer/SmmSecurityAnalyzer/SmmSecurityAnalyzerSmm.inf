@@ -1,0 +1,38 @@
+## @file
+#  SMM Security Analyzer SMM Driver.
+#
+#  Copyright (c) 2026, Infinity. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SmmSecurityAnalyzerSmm
+  FILE_GUID                      = 5F8B20C3-4D9E-4B7A-8E12-6A3C9F4D5002
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SmmSecurityAnalyzerSmmEntry
+
+[Sources]
+  SmmSecurityAnalyzerSmm.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  SmmServicesTableLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiSmmBase2ProtocolGuid       ## CONSUMES
+  gEfiSmmCpuProtocolGuid         ## SOMETIMES_CONSUMES
+  gEfiSmmReadyToLockProtocolGuid ## CONSUMES
+  gEfiSmmSwDispatch2ProtocolGuid ## SOMETIMES_CONSUMES
+
+[Depex]
+  gEfiSmmBase2ProtocolGuid

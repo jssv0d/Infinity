@@ -1,0 +1,36 @@
+## @file
+#  Memory Security Analyzer PEIM.
+#
+#  Copyright (c) 2026, Infinity. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = MemorySecurityAnalyzerPei
+  FILE_GUID                      = 9E3C47D1-2A6B-4F18-9C04-1B7E5A8D4001
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = MemorySecurityAnalyzerPeiEntry
+
+[Sources]
+  MemorySecurityAnalyzerCommon.h
+  MemorySecurityAnalyzerCommon.c
+  MemorySecurityAnalyzerPei.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  HobLib
+  PeimEntryPoint
+
+[Guids]
+  gEfiSmmSmramMemoryGuid         ## SOMETIMES_CONSUMES
+
+[Depex]
+  TRUE

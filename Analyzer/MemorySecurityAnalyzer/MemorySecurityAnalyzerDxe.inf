@@ -1,0 +1,40 @@
+## @file
+#  Memory Security Analyzer DXE Driver.
+#
+#  Copyright (c) 2026, Infinity. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = MemorySecurityAnalyzerDxe
+  FILE_GUID                      = 9E3C47D1-2A6B-4F18-9C04-1B7E5A8D4002
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = MemorySecurityAnalyzerDxeEntry
+
+[Sources]
+  MemorySecurityAnalyzerCommon.h
+  MemorySecurityAnalyzerCommon.c
+  MemorySecurityAnalyzerDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DxeServicesTableLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Guids]
+  gEfiEventReadyToBootGuid       ## CONSUMES
+  gEfiMemoryAttributesTableGuid  ## SOMETIMES_CONSUMES
+
+[Depex]
+  TRUE
